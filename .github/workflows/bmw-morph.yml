@@ -1,0 +1,38 @@
+name: BMW morph concept preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/blender-prototype]
+    paths:
+      - blender/bmw_morph.py
+      - .github/workflows/bmw-morph.yml
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/feature/blender-prototype'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Blender and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg
+      - name: Build procedural car morph
+        run: blender -b --factory-startup --python-exit-code 1 --python blender/bmw_morph.py -- --preview --output output/bmw_concept.blend
+      - name: Render 60fps concept preview
+        run: blender -b output/bmw_concept.blend --python-exit-code 1 --python blender/render.py -- --output output
+      - name: Publish preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: bmw-morph-concept-60fps
+          path: |
+            output/bmw_concept.blend
+            output/preview.png
+            output/cube_demo.mp4
+            output/verification.json
+          retention-days: 1
+          if-no-files-found: error
