@@ -1,0 +1,14 @@
+{
+  "name": "cube_demo",
+  "width": 480,
+  "height": 270,
+  "fps": 12,
+  "frames": 24,
+  "samples": 32,
+  "cube_color": [
+    0.02,
+    0.28,
+    0.8,
+    1
+  ]
+}

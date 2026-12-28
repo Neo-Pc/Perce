@@ -1,0 +1,45 @@
+name: Blender prototype smoke test
+on:
+  push:
+    branches:
+      - feature/blender-prototype
+    paths:
+      - "blender/**"
+      - "scenes/**"
+      - ".github/workflows/blender.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blender-prototype-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/feature/blender-prototype'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install open-source Ubuntu packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender ffmpeg
+          blender --version
+          ffmpeg -version
+      - name: Build animated scene
+        run: blender -b --factory-startup --python-exit-code 1 --python blender/create_scene.py -- --config scenes/example.json --output output/scene.blend
+      - name: Render and validate preview
+        run: blender -b output/scene.blend --python-exit-code 1 --python blender/render.py -- --output output
+      - name: Publish temporary test output
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-cube-preview
+          path: |
+            output/scene.blend
+            output/preview.png
+            output/cube_demo.mp4
+            output/verification.json
+          retention-days: 1
+          if-no-files-found: error

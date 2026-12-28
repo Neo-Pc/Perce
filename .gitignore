@@ -1,0 +1,4 @@
+# Blender prototype generated files
+/output/
+__pycache__/
+*.blend1
