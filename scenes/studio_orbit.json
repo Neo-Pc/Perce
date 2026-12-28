@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "render": {
+    "width": 480,
+    "height": 270,
+    "fps": 12,
+    "frames": 24,
+    "samples": 32
+  },
+  "objects": [
+    {
+      "name": "Golden sphere",
+      "shape": "sphere",
+      "color": [
+        0.8,
+        0.42,
+        0.06,
+        1
+      ],
+      "metallic": 0.75,
+      "roughness": 0.28,
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "position": [
+        -1.8,
+        0,
+        1
+      ],
+      "keyframes": [
+        {
+          "frame": 1,
+          "position": [
+            -1.8,
+            0,
+            1
+          ]
+        },
+        {
+          "frame": 7,
+          "position": [
+            0,
+            -1.7,
+            1.3
+          ]
+        },
+        {
+          "frame": 13,
+          "position": [
+            1.8,
+            0,
+            1
+          ]
+        },
+        {
+          "frame": 19,
+          "position": [
+            0,
+            1.7,
+            1.3
+          ]
+        },
+        {
+          "frame": 24,
+          "position": [
+            -1.8,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Azure cube",
+      "shape": "cube",
+      "color": [
+        0.02,
+        0.22,
+        0.75,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.25,
+      "position": [
+        0,
+        0,
+        0.85
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "keyframes": [
+        {
+          "frame": 1,
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 24,
+          "rotation_deg": [
+            0,
+            0,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Silver orbit",
+      "shape": "torus",
+      "color": [
+        0.55,
+        0.6,
+        0.65,
+        1
+      ],
+      "metallic": 0.8,
+      "roughness": 0.25,
+      "scale": [
+        2,
+        2,
+        0.15
+      ],
+      "position": [
+        0,
+        0,
+        0.12
+      ]
+    }
+  ],
+  "camera": {
+    "position": [
+      5,
+      -7,
+      4.6
+    ],
+    "target": [
+      0,
+      0,
+      0.8
+    ],
+    "lens": 42
+  },
+  "lights": [
+    {
+      "position": [
+        3,
+        -4,
+        5
+      ],
+      "energy": 850,
+      "size": 3,
+      "color": [
+        0.83,
+        0.9,
+        1
+      ]
+    },
+    {
+      "position": [
+        -4,
+        -2,
+        3
+      ],
+      "energy": 450,
+      "size": 2.5,
+      "color": [
+        1,
+        0.75,
+        0.46
+      ]
+    },
+    {
+      "position": [
+        0,
+        4,
+        4
+      ],
+      "energy": 700,
+      "size": 2.5,
+      "color": [
+        0.55,
+        0.7,
+        1
+      ]
+    }
+  ],
+  "floor": {
+    "color": [
+      0.038,
+      0.045,
+      0.07,
+      1
+    ],
+    "roughness": 0.48
+  },
+  "background": [
+    0.09,
+    0.09,
+    0.09,
+    1
+  ]
+}

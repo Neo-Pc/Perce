@@ -43,3 +43,18 @@ jobs:
             output/verification.json
           retention-days: 1
           if-no-files-found: error
+      - name: Build general scene specification
+        run: blender -b --factory-startup --python-exit-code 1 --python blender/scene_from_spec.py -- --spec scenes/studio_orbit.json --output output/studio/scene.blend
+      - name: Render and validate general scene
+        run: blender -b output/studio/scene.blend --python-exit-code 1 --python blender/render.py -- --output output/studio
+      - name: Publish general scene test output
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-studio-preview
+          path: |
+            output/studio/scene.blend
+            output/studio/preview.png
+            output/studio/cube_demo.mp4
+            output/studio/verification.json
+          retention-days: 1
+          if-no-files-found: error
