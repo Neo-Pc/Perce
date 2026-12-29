@@ -3,12 +3,16 @@ random.seed(42)
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
-s.render.engine='BLENDER_EEVEE'
-s.render.resolution_x=720
-s.render.resolution_y=1280
+s.render.engine='CYCLES'
+s.cycles.device='CPU'
+s.cycles.samples=8
+s.render.image_settings.file_format='PNG'
+s.render.film_transparent=False
+s.render.resolution_x=540
+s.render.resolution_y=960
 s.render.resolution_percentage=100
 s.render.fps=24
-s.frame_end=360
+s.frame_end=120
 s.render.filepath='/tmp/house_frames/'
 def material(n,c,metal=0):
  m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True
@@ -95,11 +99,11 @@ cam=bpy.context.object;s.camera=cam
 target=bpy.data.objects.new('camera target',None);bpy.context.collection.objects.link(target)
 target.location=(0,0,3.4)
 c=cam.constraints.new(type='TRACK_TO');c.target=target;c.track_axis='TRACK_NEGATIVE_Z';c.up_axis='UP_Y'
-for f,a in [(1,-55),(120,-35),(240,10),(360,65)]:
+for f,a in [(1,-55),(40,-35),(80,10),(120,65)]:
  r=math.radians(a);cam.location=(27*math.cos(r),27*math.sin(r),17)
  cam.keyframe_insert(data_path='location',frame=f)
 for o,stage in items:
- start=1+stage*25
+ start=1+stage*8
  o.scale=(.001,.001,.001);o.keyframe_insert(data_path='scale',frame=max(1,start-2))
  o.scale=(1,1,1);o.keyframe_insert(data_path='scale',frame=start+10)
 bpy.ops.wm.save_as_mainfile(filepath='/tmp/maison.blend')
